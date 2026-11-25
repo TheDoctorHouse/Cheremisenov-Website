@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {releaseVelocity,wrapOffset,stepVortex,stepReturn,returnSettled} from '../motion.js';
+test('release retains drag velocity',()=>{assert.equal(releaseVelocity(.5,3,20),3.5);assert.equal(releaseVelocity(.5,3,150),.5)});
+test('wrap waits until fully outside and does not bounce back',()=>{assert.equal(wrapOffset(.9,1.4,1),0);for(const [min,max,v] of [[1.1,2.2,1],[-2.2,-1.1,-1]]){const offset=wrapOffset(min,max,v);assert.notEqual(offset,0);assert.equal(wrapOffset(min+offset,max+offset,v),0)}});
+const fresh=()=>({x:2,y:0,z:0,rx:0,ry:0,rz:0,vx:0,vy:0,vz:0,spin:0});
+test('tangential force ramps up instead of starting at full speed',()=>{let early=fresh(),late=fresh();stepVortex(early,.01,0,1,3);stepVortex(late,.01,3,1,3);assert.equal(early.vz,0);assert.ok(late.vz>0)});
+test('forces remain finite and respect increased speed limit',()=>{let o={...fresh(),x:0},peak=0;for(let i=0;i<960;i++){stepVortex(o,1/120,i/120,0,5);peak=Math.max(peak,Math.hypot(o.vx,o.vy,o.vz))}assert.ok(Object.values(o).every(Number.isFinite));assert.ok(peak>4);assert.ok(peak<=24.000001)});
+test('force integration remains stable across small timesteps',()=>{function simulate(step){let o=fresh();for(let t=0;t<3-1e-8;t+=step)stepVortex(o,step,t,2,5);return o}let a=simulate(1/120),b=simulate(1/240);assert.ok(Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)<.2)});
+test('spring return retains velocity initially and settles at saved position',()=>{let o={...fresh(),x:5,vx:3,rz:2,spin:2},start={x:0,y:0,z:0,rx:0,ry:0,rz:0};stepReturn(o,start,1/120);assert.ok(o.vx>0);for(let i=0;i<960;i++)stepReturn(o,start,1/120);assert.ok(returnSettled(o,start))});
+test('higher-speed wind stays near the original funnel radius',()=>{for(let index=0;index<7;index++){let o={...fresh(),x:3,y:1};let peak=0;for(let i=0;i<960;i++){stepVortex(o,1/120,i/120,index,7);peak=Math.max(peak,Math.hypot(o.x,o.z))}assert.ok(peak<4,`orbit escaped: ${peak}`)}});
+
+test('vortex wind peaks in the middle',()=>{let mid=fresh(),late=fresh();stepVortex(mid,.01,4,1,3);stepVortex(late,.01,8,1,3);assert.ok(mid.vz>late.vz)});
