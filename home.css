@@ -14,11 +14,12 @@ h1{text-shadow:0 0 12px rgba(255,255,255,.45),0 0 36px rgba(255,255,255,.2)}
 .line-bottom-center{position:absolute;bottom:0;width:8%;border-bottom:1px solid #fff}.line-bottom-center-left{left:calc((100% - clamp(24px,5.5vw,75px) + 44px)/4 - 4%)}.line-bottom-center-right{right:calc((100% - clamp(24px,5.5vw,75px) + 44px)/4 - 4%)}@media(max-width:560px){.line-bottom-center-left{left:calc((100% - 16px + 20px)/4 - 4%)}.line-bottom-center-right{right:calc((100% - 16px + 20px)/4 - 4%)}}
 @font-face{font-family:Bravura;src:url("/projects/flute-spacemania/Bravura.otf") format("opentype");font-display:block}.flute{font-family:Bravura;font-size:100px;top:10%;color:transparent;-webkit-text-stroke:1px #fff;transform:rotate(-15deg)}@media(max-width:560px){.flute{font-size:72px}}
 .flute{top:26%}
-.flute{transform:none;top:50%;left:50%;right:auto;line-height:1;translate:-50% -50%}
-.flute{translate:-50% calc(-50% + 38px)}@media(max-width:560px){.flute{translate:-50% calc(-50% + 27px)}}
-.flute{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.32);top:50%;translate:-50% calc(-50% + 20px)}@media(max-width:560px){.flute{translate:-50% calc(-50% + 14px)}}
+.flute{transform:none;top:50%;left:50%;right:auto;line-height:1;}
+.flute{}@media(max-width:560px){.flute{}}
+.flute{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.32);top:50%;}@media(max-width:560px){.flute{}}
 .alias{margin:12px 0 0;font-size:clamp(16px,2vw,25px);font-weight:400;line-height:1;color:#fff}@media(max-width:560px){.alias{margin-top:9px;font-size:16px}}
 @font-face{font-family:Inter;src:url("/Inter-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}.alias{font-weight:300;margin-top:6px}@media(max-width:560px){.alias{margin-top:5px}}
 .alias{margin-top:0;color:#888;font-size:clamp(14px,1.6vw,20px)}@media(max-width:560px){.alias{margin-top:0;font-size:14px}}
-.flute{position:absolute;display:block;left:24%;top:9%;right:auto;width:52%;height:65%;object-fit:contain;translate:none;transform:none;filter:brightness(4)}
-.flute{translate:0px 0px}
+.flute{position:absolute;display:block;left:24%;top:9%;right:auto;width:52%;height:65%;object-fit:contain;transform:none;filter:brightness(4)}
+.flute{}
+
