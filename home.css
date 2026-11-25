@@ -21,3 +21,4 @@ h1{text-shadow:0 0 12px rgba(255,255,255,.45),0 0 36px rgba(255,255,255,.2)}
 @font-face{font-family:Inter;src:url("/Inter-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}.alias{font-weight:300;margin-top:6px}@media(max-width:560px){.alias{margin-top:5px}}
 .alias{margin-top:0;color:#888;font-size:clamp(14px,1.6vw,20px)}@media(max-width:560px){.alias{margin-top:0;font-size:14px}}
 .flute{position:absolute;display:block;left:24%;top:9%;right:auto;width:52%;height:65%;object-fit:contain;translate:none;transform:none;filter:brightness(4)}
+.flute{translate:0px 0px}
