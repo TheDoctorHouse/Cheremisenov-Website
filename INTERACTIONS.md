@@ -1,5 +1,12 @@
 # Interaction design
 
+## Homepage
+
+- The two project cards open Rainystadium and Flute Spacemania using normal mouse, touch, and keyboard navigation.
+
+## Flute Spacemania
+# Interaction design
+
 The experience is one full-screen scene containing a flute, a framed Mona Lisa, musical notes, and treble and bass clefs. Both share the same interaction rules. The only other interactive elements are the source links in the footer.
 
 - Idle: objects drift and tumble slowly with independent linear and angular momentum; objects wrap to the opposite edge only after their complete projected bounds leave the screen. Reduced-motion preference disables autonomous drift and limits motion after release.
@@ -31,4 +38,7 @@ The experience is one full-screen scene containing a flute, a framed Mona Lisa, 
 
 
 
+
+
+- On the homepage, both project cards rotate with the pointer; they stay still on touch and when reduced motion is requested.
 
