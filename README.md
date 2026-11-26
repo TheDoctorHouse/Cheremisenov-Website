@@ -1,47 +1,47 @@
 # cheremisenov.ru
 
-Локальная копия сайта: главная страница, мем и проекты Flute Spacemania и Rainy Stadium. Адрес `/projects/volzhskie-treli/`, как и на сайте, перенаправляет на отдельный домен.
+A local copy of the website: the home page, the meme page, and the Flute Spacemania and Rainy Stadium projects. As on the live site, `/projects/volzhskie-treli/` redirects to a separate domain.
 
-## Запуск
+## Getting started
 
-Нужен Node.js версии, совместимой с Vite 8 (20.19+ или 22.12+).
+Node.js compatible with Vite 8 is required (20.19+ or 22.12+).
 
 ```sh
 npm install
 npm run dev
 ```
 
-Откройте адрес, выведенный в терминале (обычно http://127.0.0.1:5173/). Для проверки собранной версии:
+Open the address printed in the terminal (usually http://127.0.0.1:5173/). To check the production build:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Готовые файлы находятся в `dist/`. Сервер Vite при разработке и предпросмотре обрабатывает регистр в адресах страниц и перенаправляет неизвестные адреса на главную. При размещении `dist/` на другом сервере эти правила нужно настроить отдельно.
+The build output is in `dist/`. During development and preview, the Vite server handles letter case in page URLs and redirects unknown URLs to the home page. These rules must be configured separately when hosting `dist/` on another server.
 
-## Структура
+## Structure
 
-- `index.html` — временная главная страница.
-- `projects/flute-spacemania/index.html`, `main.js`, `motion.js`, `style.css` — исходники Flute Spacemania.
-- `public/projects/flute-spacemania/` — модели, шрифт и изображения Flute Spacemania.
-- `public/projects/rainystadium/` — страница Rainy Stadium и её ресурсы.
-- `public/meme/index.html`, `public/rickroll.mp4`, `public/rickroll-poster.jpg` — страница мема и видео.
-- Остальные файлы в `public/` сохранены с опубликованного сайта, чтобы старые прямые ссылки на ресурсы продолжали работать.
-- `vite.config.js` — сборка страниц и локальные маршруты.
+- `index.html` — temporary home page.
+- `projects/flute-spacemania/index.html`, `main.js`, `motion.js`, `style.css` — Flute Spacemania source files.
+- `public/projects/flute-spacemania/` — Flute Spacemania models, font, and images.
+- `public/projects/rainystadium/` — the Rainy Stadium page and its assets.
+- `public/meme/index.html`, `public/rickroll.mp4`, `public/rickroll-poster.jpg` — the meme page and video.
+- The remaining files in `public/` are preserved from the published site so that old direct links to assets continue to work.
+- `vite.config.js` — page builds and local routes.
 
-Сведения об использованных материалах Flute Spacemania — в `ASSET-CREDITS.md` и `public/projects/flute-spacemania/BRAVURA-LICENSE.txt`.
+Credits for Flute Spacemania assets are in `ASSET-CREDITS.md` and `public/projects/flute-spacemania/BRAVURA-LICENSE.txt`.
 
-## Деплой по SSH
+## Deploying over SSH
 
-Для локального деплоя нужны Node.js, npm, `ssh`, `scp` и `tar`. SSH-алиас `verse` должен быть настроен на компьютере, а на сервере должны быть доступны `tar` и права на запись в каталог сайта. Запустите из PowerShell:
+Local deployment requires Node.js, npm, `ssh`, `scp`, and `tar`. The `verse` SSH alias must be configured on your computer, and the server must have `tar` installed and allow writing to the site directory. Run from PowerShell:
 
 ```powershell
 ./scripts/deploy.ps1 -RemotePath /var/www/example
 ```
 
-Укажите вместо `/var/www/example` настоящий каталог сайта на сервере. При необходимости другой SSH-алиас или адрес можно задать через `-SshHost user@host`. Скрипт собирает проект, загружает архив и распаковывает его в указанный каталог. Существующие файлы перезаписываются, но удалённые из сборки файлы на сервере остаются. Правила маршрутизации из Vite на сервере необходимо настроить отдельно.
+Replace `/var/www/example` with the actual site directory on the server. To use a different SSH alias or address, specify `-SshHost user@host`. The script builds the project, uploads an archive, and extracts it into the specified directory. Existing files are overwritten, but files removed from the build remain on the server. The Vite routing rules must be configured separately on the server.
 
-## Авторские права
+## Copyright
 
-Все права на собственный код и материалы сайта защищены. Разрешение на их использование, изменение и распространение не предоставляется, кроме случаев, предусмотренных законом или отдельным соглашением с правообладателем. Сторонние материалы и зависимости распространяются на условиях их собственных лицензий; сведения о материалах приведены в `ASSET-CREDITS.md`.
+All rights to the site's original code and content are reserved. No permission to use, modify, or distribute them is granted except as permitted by law or by a separate agreement with the rights holder. Third-party assets and dependencies remain subject to their own licenses; asset credits are listed in `ASSET-CREDITS.md`.
