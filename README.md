@@ -34,13 +34,15 @@ Credits for Flute Spacemania assets are in `ASSET-CREDITS.md` and `public/projec
 
 ## Deploying over SSH
 
-Local deployment requires Node.js, npm, `ssh`, `scp`, and `tar`. The `verse` SSH alias must be configured on your computer, and the server must have `tar` installed and allow writing to the site directory. Run from PowerShell:
+Run from PowerShell with the `verse` SSH alias configured:
 
 ```powershell
-./scripts/deploy.ps1 -RemotePath /var/www/example
+./scripts/deploy.ps1
 ```
 
-Replace `/var/www/example` with the actual site directory on the server. To use a different SSH alias or address, specify `-SshHost user@host`. The script builds the project, uploads an archive, and extracts it into the specified directory. Existing files are overwritten, but files removed from the build remain on the server. The Vite routing rules must be configured separately on the server.
+The script builds the site, uploads it, prepares a Docker image, and updates the home page, projects and meme page on the current VPS. It requires Node.js, npm, `ssh`, `scp`, and `tar` locally; the server needs Docker Compose and permission to update the site. To use another host with the same layout, specify `-SshHost user@host`.
+
+Previous site directories are kept in `/var/www/.cheremisenov-deploy/backups/<release-id>/`. On installation failure the script attempts to restore them and the previous container image. Backups and old Docker images are not removed automatically. Existing Nginx routing is preserved; this script does not update the separate volzhskiyetreli.ru site.
 
 ## Copyright
 
