@@ -1,33 +1,35 @@
 param(
-    [Parameter(Mandatory = $true)]
-    [string]$RemotePath,
     [string]$SshHost = 'verse'
 )
 
 $ErrorActionPreference = 'Stop'
-# Restrict paths so they can be safely passed to the remote shell.
-if ($RemotePath -notmatch '^/[a-zA-Z0-9_./-]+$' -or $RemotePath -match '(^|/)\.\.(/|$)' -or $RemotePath -eq '/') {
-    throw 'RemotePath must be an absolute path containing only letters, digits, _, -, ., and /; / and .. are not allowed.'
-}
 if ($SshHost -notmatch '^[a-zA-Z0-9_@.-]+$' -or $SshHost.StartsWith('-')) {
     throw 'SshHost must be an SSH alias or user@host.'
 }
 
 $root = Split-Path -Parent $PSScriptRoot
-$archive = Join-Path ([System.IO.Path]::GetTempPath()) ("site-deploy-{0}.tar" -f [guid]::NewGuid().ToString('N'))
-$remoteArchive = '/tmp/' + [System.IO.Path]::GetFileName($archive)
+$release = [guid]::NewGuid().ToString('N')
+$archive = Join-Path ([System.IO.Path]::GetTempPath()) "cheremisenov-$release.tar.gz"
+$remoteArchive = "/tmp/cheremisenov-$release.tar.gz"
+$remoteScript = Join-Path $PSScriptRoot 'deploy-remote.sh'
+
 try {
     Push-Location $root
     try {
-        & npm run build
-        if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-        & tar -cf $archive -C (Join-Path $root 'dist') .
+        Write-Host 'Building the site...'
+        & npm.cmd run build
+        if ($LASTEXITCODE -ne 0) { throw 'Build failed; nothing was uploaded.' }
+        Write-Host 'Packing the build...'
+        & tar -czf $archive -C (Join-Path $root 'dist') .
         if ($LASTEXITCODE -ne 0) { throw 'Could not create the deployment archive.' }
+        Write-Host "Uploading to $SshHost..."
         & scp $archive ("{0}:{1}" -f $SshHost, $remoteArchive)
-        if ($LASTEXITCODE -ne 0) { throw 'Upload failed.' }
-        & ssh $SshHost "mkdir -p '$RemotePath' && tar -xf '$remoteArchive' -C '$RemotePath' && rm -f '$remoteArchive'"
-        if ($LASTEXITCODE -ne 0) { throw "Deployment failed. The archive may remain on the server at $remoteArchive." }
-        Write-Host "Deployed to ${SshHost}:${RemotePath}"
+        if ($LASTEXITCODE -ne 0) { throw 'Upload failed; the live site was not changed.' }
+        Write-Host 'Installing on the server...'
+        # Remove Windows carriage returns before Bash reads the script.
+        Get-Content -LiteralPath $remoteScript -Raw | & ssh $SshHost "sed 's/\r`$//' | bash -s -- '$remoteArchive' '$release'"
+        if ($LASTEXITCODE -ne 0) { throw "Deployment failed. Check the output above; the server archive may remain at $remoteArchive." }
+        Write-Host 'Deployment completed.'
     } finally {
         Pop-Location
     }
