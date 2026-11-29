@@ -31,6 +31,7 @@ The experience is one full-screen scene containing a flute, a framed Mona Lisa, 
 - Click Mona Lisa to begin a roughly three-second flight through white streaks, followed by a landing shake and the sequential title reveal. Dragging it moves it instead of changing universes.
 - Einstein's portrait uses the same hold, drag, inertia and wrapping behavior as the first universe's objects. Click it to play the flight in reverse and return. The focused canvas also accepts Enter to return.
 - The command line accepts text and Enter sends a flat draggable scene object upward; empty submissions do nothing. Submitted messages keep drifting and wrapping until the page reloads.
+- The commands `whoami` and `sudo` (with or without arguments) send their responses into the scene; `exit` returns to the homepage.
 - The “BLACK IS BORING” text is a draggable flat object that drifts in the first universe. Reduced-motion settings shorten the flight and message animation.
 
 
