@@ -12,14 +12,14 @@ The experience is one full-screen scene containing a flute, a framed Mona Lisa, 
 - Idle: objects drift and tumble slowly with independent linear and angular momentum; objects wrap to the opposite edge only after their complete projected bounds leave the screen. Reduced-motion preference disables autonomous drift and limits motion after release.
 - Pointer hover/move: the object beneath the pointer responds visually and the cursor changes; hovering does not alter momentum. The cursor indicates when an object can be grabbed. Moving over empty space does not affect object momentum.
 - Pointer press and drag: the object follows pointer movement while its drift and spin ease naturally toward rest, tilts with the gesture, and does not trigger text selection. Releasing preserves the combined remaining drift and recent drag velocity; holding still lets the object settle. Pointer cancellation releases safely without an accidental impulse.
-- Click/tap without a drag: the touched object receives a small, visible nudge and spin. Clicking empty space creates a gentle outward impulse on both objects.
+- Click/tap without a drag: the touched object receives a small, visible nudge and spin. Clicking empty space creates an outward impulse and deliberately eases excessive speed and spin toward their limits.
 - Touch: one finger uses the same grab, drag, and release behavior. Two-finger pinch changes scene distance; releasing either touch ends the pinch safely.
 - Wheel/trackpad: scrolling has no effect; the scene fits the viewport. Two-finger touch pinch still changes scene distance.
 - Keyboard: the scene is focusable. Arrow keys nudge the selected object (flute by default); Tab switches objects while the scene is focused; Space nudges it; + and - zoom; Escape releases a grab. Standard Tab navigation remains available by moving focus with Shift+Tab or after the last object selection.
 - Focus: the scene has an accessible name and concise keyboard instructions. Footer links retain normal focus, hover, keyboard activation and browser navigation.
 - Resize: camera and layout adapt to viewport size without resetting object momentum. Objects wrap after they have fully left the viewport.
 - Asset failure: show a short visible error rather than a permanent loading message; the rest of the scene remains usable.
-- Object proximity: a soft separation impulse prevents objects from settling on top of one another; no audio, navigation, modal, or additional choices are introduced.
+- Object proximity: a soft separation impulse prevents objects from settling on top of one another. Each object's depth stays within 1.5 units of its starting depth, and it can move back from either limit.
 
 
 - Typography: pointer movement and touch push nearby labels gently away and add a white glow; source links retain their normal behavior.

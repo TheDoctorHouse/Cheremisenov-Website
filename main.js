@@ -2,6 +2,8 @@ import * as THREE from "three";
 import * as opentype from "opentype.js";
 import {
   releaseVelocity,
+  limitDepth,
+  softenLimit,
   wrapOffset,
   stepVortex,
   stepReturn,
@@ -383,6 +385,28 @@ function impulse(body, x, y) {
   body.spin.z = THREE.MathUtils.clamp(body.spin.z + x * 0.2, -0.8, 0.8);
   body.spin.y = THREE.MathUtils.clamp(body.spin.y + y * 0.2, -0.8, 0.8);
 }
+// Empty-space clicks deliberately slow fast objects toward the scene speed limits.
+function spaceImpulse(body, x, y) {
+  body.velocity.x += x;
+  body.velocity.y += y;
+  body.spin.z += x * 0.2;
+  body.spin.y += y * 0.2;
+  body.impulseDamping = true;
+}
+function dampImpulse(body, dt) {
+  if (!body.impulseDamping) return;
+  body.velocity.x = softenLimit(body.velocity.x, 2, dt);
+  body.velocity.y = softenLimit(body.velocity.y, 2, dt);
+  body.spin.z = softenLimit(body.spin.z, 0.8, dt);
+  body.spin.y = softenLimit(body.spin.y, 0.8, dt);
+  if (
+    Math.abs(body.velocity.x) <= 2.001 &&
+    Math.abs(body.velocity.y) <= 2.001 &&
+    Math.abs(body.spin.z) <= 0.801 &&
+    Math.abs(body.spin.y) <= 0.801
+  )
+    body.impulseDamping = false;
+}
 canvas.addEventListener("pointerdown", (e) => {
   if (transitioning || vortex) return;
   canvas.focus();
@@ -413,7 +437,7 @@ canvas.addEventListener("pointerdown", (e) => {
     let p = world(e, 0);
     objects.forEach((o) => {
       let d = o.root.position.clone().sub(p).normalize();
-      impulse(o, d.x * 0.32, d.y * 0.32);
+      spaceImpulse(o, d.x * 0.32, d.y * 0.32);
     });
   }
 });
@@ -719,6 +743,7 @@ function animate() {
   }
   for (const o of objects) {
     if (universe) continue;
+    dampImpulse(o, dt);
     let strength = reduced.matches ? 0.15 : 1;
     if (grab?.body === o) {
       const damping = Math.exp(-4 * dt);
@@ -726,6 +751,9 @@ function animate() {
       o.spin.multiplyScalar(damping);
     }
     o.root.position.addScaledVector(o.velocity, dt * strength);
+    const depth = limitDepth(o.root.position.z, o.velocity.z, o.base.z);
+    o.root.position.z = depth.position;
+    o.velocity.z = depth.velocity;
     if (!o.flat) {
       o.root.rotation.x += o.spin.x * dt * strength;
       o.root.rotation.y += o.spin.y * dt * strength;
