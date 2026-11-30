@@ -19,6 +19,7 @@ The experience is one full-screen scene containing a flute, a framed Mona Lisa, 
 - Focus: the scene has an accessible name and concise keyboard instructions. Footer links retain normal focus, hover, keyboard activation and browser navigation.
 - Resize: camera and layout adapt to viewport size without resetting object momentum. Objects wrap after they have fully left the viewport.
 - Asset failure: show a short visible error rather than a permanent loading message; the rest of the scene remains usable.
+- Object proximity: a soft separation impulse prevents objects from settling on top of one another. Each object's depth stays within 1.5 units of its starting depth, and it can move back from either limit.
 
 
 - Typography: pointer movement and touch push nearby labels gently away and add a white glow; source links retain their normal behavior.
