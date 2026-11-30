@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {releaseVelocity,wrapOffset,stepVortex,stepReturn,returnSettled} from '../motion.js';
+import {releaseVelocity,softenLimit,wrapOffset,stepVortex,stepReturn,returnSettled} from '../motion.js';
+test('impulse damping approaches the speed limit smoothly at any frame rate',()=>{assert.equal(softenLimit(1,2,1),1);const oneFrame=softenLimit(8,2,.016);assert.ok(oneFrame<8&&oneFrame>2);let value=8;for(let i=0;i<60;i++)value=softenLimit(value,2,1/60);assert.ok(Math.abs(value-softenLimit(8,2,1))<1e-10);assert.ok(softenLimit(-8,2,.016)<-2)});
 test('release retains drag velocity',()=>{assert.equal(releaseVelocity(.5,3,20),3.5);assert.equal(releaseVelocity(.5,3,150),.5)});
 test('wrap waits until fully outside and does not bounce back',()=>{assert.equal(wrapOffset(.9,1.4,1),0);for(const [min,max,v] of [[1.1,2.2,1],[-2.2,-1.1,-1]]){const offset=wrapOffset(min,max,v);assert.notEqual(offset,0);assert.equal(wrapOffset(min+offset,max+offset,v),0)}});
 const fresh=()=>({x:2,y:0,z:0,rx:0,ry:0,rz:0,vx:0,vy:0,vz:0,spin:0});
