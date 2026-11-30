@@ -1,9 +1,9 @@
 {
-    "sshHost": "verse",
-    "deploymentRoot": "/var/www/.cheremisenov-deploy",
-    "homePath": "/var/www/cheremisenov-home",
+    "sshHost": "user@example.com",
+    "deploymentRoot": "/var/www/.site-deploy",
+    "homePath": "/var/www/site-home",
     "projectsPath": "/var/www/projects",
-    "composePath": "/opt/cheremisenov-site",
-    "containerName": "cheremisenov-site",
-    "imageName": "cheremisenov-site-site"
+    "composePath": "/opt/example-site",
+    "containerName": "example-site",
+    "imageName": "example-site-image"
 }
