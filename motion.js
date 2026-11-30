@@ -1,6 +1,10 @@
 export function releaseVelocity(existing, drag, elapsedMs) {
   return elapsedMs > 100 ? existing : existing + drag;
 }
+export function softenLimit(value, limit, dt) {
+  const target = Math.max(-limit, Math.min(limit, value));
+  return target + (value - target) * Math.exp(-10 * dt);
+}
 export function wrapOffset(min, max, velocity, margin = .02) {
   // Only wrap in the direction of travel, so an object entering from the
   // opposite edge cannot immediately wrap back while still off screen.
