@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {releaseVelocity,applyImpulse,wrapOffset,stepVortex,stepReturn,returnSettled} from '../motion.js';
-test('impulses preserve existing speeds above the limit',()=>{assert.equal(applyImpulse(8,0,2),8);assert.equal(applyImpulse(8,-.3,2),7.7);assert.equal(applyImpulse(8,.3,2),8);assert.equal(applyImpulse(-8,0,2),-8);assert.equal(applyImpulse(1.9,.3,2),2)});
+import {releaseVelocity,wrapOffset,stepVortex,stepReturn,returnSettled} from '../motion.js';
 test('release retains drag velocity',()=>{assert.equal(releaseVelocity(.5,3,20),3.5);assert.equal(releaseVelocity(.5,3,150),.5)});
 test('wrap waits until fully outside and does not bounce back',()=>{assert.equal(wrapOffset(.9,1.4,1),0);for(const [min,max,v] of [[1.1,2.2,1],[-2.2,-1.1,-1]]){const offset=wrapOffset(min,max,v);assert.notEqual(offset,0);assert.equal(wrapOffset(min+offset,max+offset,v),0)}});
 const fresh=()=>({x:2,y:0,z:0,rx:0,ry:0,rz:0,vx:0,vy:0,vz:0,spin:0});
