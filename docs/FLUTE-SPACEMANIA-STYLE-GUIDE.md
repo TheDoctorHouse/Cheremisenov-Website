@@ -7,8 +7,8 @@ Use this guide when adding pages or scenes to this project. Keep new work consis
 - Use a black background and white foreground elements. Grayscale may be used for shading, outlines and monochrome images; do not introduce colored accents, images or lighting.
 - Build and run the experience locally unless the user explicitly asks for deployment.
 - Keep copy minimal. Avoid adding unnecessary controls, explanations or decisions.
-- Source third-party assets only when their license permits commercial use. Record sources and any required attribution in `ASSET-CREDITS.md`; keep license files in the project. On-page credits are not required unless a particular license requires them.
-- Before introducing new interactions, describe their behavior in `INTERACTIONS.md`. Test the resulting interactions after implementation.
+- Source third-party assets only when their license permits commercial use. Record sources and any required attribution in `docs/ASSET-CREDITS.md`; keep license files in the project. On-page credits are not required unless a particular license requires them.
+- Before introducing new interactions, describe their behavior in `docs/INTERACTIONS.md`. Test the resulting interactions after implementation.
 
 ## Visual language
 
@@ -33,5 +33,5 @@ Use this guide when adding pages or scenes to this project. Keep new work consis
 - `main.js`: scene objects, input, transitions and interaction handling.
 - `motion.js`: reusable motion and vortex calculations.
 - `tests/motion.test.js`: motion behavior tests; run with `node --test tests/motion.test.js`.
-- `INTERACTIONS.md`: detailed interaction contract.
-- `ASSET-CREDITS.md`: asset sources and licenses.
+- `docs/INTERACTIONS.md`: detailed interaction contract.
+- `docs/ASSET-CREDITS.md`: asset sources and licenses.
