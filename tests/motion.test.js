@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {releaseVelocity,softenLimit,wrapOffset,stepVortex,stepReturn,returnSettled} from '../motion.js';
+import {releaseVelocity,limitDepth,softenLimit,wrapOffset,stepVortex,stepReturn,returnSettled} from '../motion.js';
+test('depth limit stops outward drift but allows movement back into range',()=>{assert.deepEqual(limitDepth(2,1,0),{position:1.5,velocity:0});assert.deepEqual(limitDepth(1.5,-1,0),{position:1.5,velocity:-1});assert.deepEqual(limitDepth(-2,-1,0),{position:-1.5,velocity:0});assert.deepEqual(limitDepth(-1.5,1,0),{position:-1.5,velocity:1});assert.deepEqual(limitDepth(-1,0.5,-2),{position:-1,velocity:.5})});
 test('impulse damping approaches the speed limit smoothly at any frame rate',()=>{assert.equal(softenLimit(1,2,1),1);const oneFrame=softenLimit(8,2,.016);assert.ok(oneFrame<8&&oneFrame>2);let value=8;for(let i=0;i<60;i++)value=softenLimit(value,2,1/60);assert.ok(Math.abs(value-softenLimit(8,2,1))<1e-10);assert.ok(softenLimit(-8,2,.016)<-2)});
 test('release retains drag velocity',()=>{assert.equal(releaseVelocity(.5,3,20),3.5);assert.equal(releaseVelocity(.5,3,150),.5)});
 test('wrap waits until fully outside and does not bounce back',()=>{assert.equal(wrapOffset(.9,1.4,1),0);for(const [min,max,v] of [[1.1,2.2,1],[-2.2,-1.1,-1]]){const offset=wrapOffset(min,max,v);assert.notEqual(offset,0);assert.equal(wrapOffset(min+offset,max+offset,v),0)}});
