@@ -34,15 +34,17 @@ Credits for Flute Spacemania assets are in `ASSET-CREDITS.md` and `public/projec
 
 ## Deploying over SSH
 
-Run from PowerShell with the `verse` SSH alias configured:
+Copy `scripts/deploy.config.example.json` to `scripts/deploy.config.json` and adjust its server settings. The example contains the existing server layout; the local config is ignored by Git. `sshHost` is an SSH alias or `user@host`. The paths must be absolute, normalized, non-overlapping, and contain no symlinks; use only letters, digits, `_`, `-`, and `.` in path components. `projectsPath` contains the `flute-spacemania` and `rainystadium` directories. `composePath` contains `nginx.conf` and the Compose configuration, which must use the configured image name.
+
+Run from PowerShell:
 
 ```powershell
 ./scripts/deploy.ps1
 ```
 
-The script builds the site, uploads it, prepares a Docker image, and updates the home page, projects and meme page on the current VPS. It requires Node.js, npm, `ssh`, `scp`, and `tar` locally; the server needs Docker Compose and permission to update the site. To use another host with the same layout, specify `-SshHost user@host`.
+The script builds the site, uploads it, prepares a Docker image, and updates the home page, projects and meme page on the configured server. It requires Node.js, npm, `ssh`, `scp`, and `tar` locally; the server needs Docker Compose, `realpath`, and permission to update the site. To use a different configuration file, specify `-ConfigPath path/to/config.json`.
 
-Previous site directories are kept in `/var/www/.cheremisenov-deploy/backups/<release-id>/`. On installation failure the script attempts to restore them and the previous container image. Backups and old Docker images are not removed automatically. Existing Nginx routing is preserved; this script does not update the separate volzhskiyetreli.ru site.
+Previous site directories are kept in `<deploymentRoot>/backups/<release-id>/`. On installation failure the script attempts to restore them and the previous container image. Backups and old Docker images are not removed automatically. Existing Nginx routing is preserved; this script does not update the separate volzhskiyetreli.ru site.
 
 ## Copyright
 
