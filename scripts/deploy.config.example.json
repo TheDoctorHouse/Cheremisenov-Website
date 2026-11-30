@@ -1,0 +1,9 @@
+{
+    "sshHost": "verse",
+    "deploymentRoot": "/var/www/.cheremisenov-deploy",
+    "homePath": "/var/www/cheremisenov-home",
+    "projectsPath": "/var/www/projects",
+    "composePath": "/opt/cheremisenov-site",
+    "containerName": "cheremisenov-site",
+    "imageName": "cheremisenov-site-site"
+}

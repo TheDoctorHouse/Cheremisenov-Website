@@ -1,10 +1,21 @@
 param(
-    [string]$SshHost = 'verse'
+    [string]$ConfigPath = (Join-Path $PSScriptRoot 'deploy.config.json')
 )
 
 $ErrorActionPreference = 'Stop'
+$config = Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
+$SshHost = $config.sshHost
 if ($SshHost -notmatch '^[a-zA-Z0-9_@.-]+$' -or $SshHost.StartsWith('-')) {
     throw 'SshHost must be an SSH alias or user@host.'
+}
+
+$settings = @($config.deploymentRoot, $config.homePath, $config.projectsPath, $config.composePath, $config.containerName, $config.imageName)
+if (@($settings | Where-Object { $_ -isnot [string] -or [string]::IsNullOrWhiteSpace($_) }).Count -gt 0) {
+    throw 'Deployment config must contain all required non-empty string settings.'
+}
+# SSH sends a command string to the remote shell, so quote each argument for that shell.
+function ConvertTo-ShellArgument([string]$Value) {
+    return "'" + $Value.Replace("'", "'`"'`"'") + "'"
 }
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -27,7 +38,9 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Upload failed; the live site was not changed.' }
         Write-Host 'Installing on the server...'
         # Remove Windows carriage returns before Bash reads the script.
-        Get-Content -LiteralPath $remoteScript -Raw | & ssh $SshHost "sed 's/\r`$//' | bash -s -- '$remoteArchive' '$release'"
+        $remoteArguments = @($remoteArchive, $release) + $settings | ForEach-Object { ConvertTo-ShellArgument $_ }
+        $remoteCommand = "sed 's/\r`$//' | bash -s -- " + ($remoteArguments -join ' ')
+        Get-Content -LiteralPath $remoteScript -Raw | & ssh $SshHost $remoteCommand
         if ($LASTEXITCODE -ne 0) { throw "Deployment failed. Check the output above; the server archive may remain at $remoteArchive." }
         Write-Host 'Deployment completed.'
     } finally {
