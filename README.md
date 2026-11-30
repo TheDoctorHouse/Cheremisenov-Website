@@ -30,7 +30,7 @@ The build output is in `dist/`. During development and preview, the Vite server 
 - The remaining files in `public/` are preserved from the published site so that old direct links to assets continue to work.
 - `vite.config.js` — page builds and local routes.
 
-Credits for Flute Spacemania assets are in `ASSET-CREDITS.md` and `public/projects/flute-spacemania/BRAVURA-LICENSE.txt`.
+Credits for Flute Spacemania assets are in `docs/ASSET-CREDITS.md` and `public/projects/flute-spacemania/BRAVURA-LICENSE.txt`.
 
 ## Deploying over SSH
 
@@ -48,4 +48,4 @@ Previous site directories are kept in `<deploymentRoot>/backups/<release-id>/`. 
 
 ## Copyright
 
-All rights to the site's original code and content are reserved. No permission to use, modify, or distribute them is granted except as permitted by law or by a separate agreement with the rights holder. Third-party assets and dependencies remain subject to their own licenses; asset credits are listed in `ASSET-CREDITS.md`.
+All rights to the site's original code and content are reserved. No permission to use, modify, or distribute them is granted except as permitted by law or by a separate agreement with the rights holder. Third-party assets and dependencies remain subject to their own licenses; asset credits are listed in `docs/ASSET-CREDITS.md`.
