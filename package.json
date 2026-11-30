@@ -1,7 +1,7 @@
 {
-  "name": "third",
+  "name": "cheremisenov-website",
   "version": "1.0.0",
-  "description": "",
+  "description": "Portfolio website featuring the interactive Flute Spacemania experience.",
   "main": "index.js",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
