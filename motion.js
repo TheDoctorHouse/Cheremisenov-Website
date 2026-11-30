@@ -1,6 +1,13 @@
 export function releaseVelocity(existing, drag, elapsedMs) {
   return elapsedMs > 100 ? existing : existing + drag;
 }
+export function limitDepth(position, velocity, origin, range = 1.5) {
+  const min = origin - range, max = origin + range;
+  return {
+    position: Math.max(min, Math.min(max, position)),
+    velocity: (position >= max && velocity > 0) || (position <= min && velocity < 0) ? 0 : velocity,
+  };
+}
 export function softenLimit(value, limit, dt) {
   const target = Math.max(-limit, Math.min(limit, value));
   return target + (value - target) * Math.exp(-10 * dt);
